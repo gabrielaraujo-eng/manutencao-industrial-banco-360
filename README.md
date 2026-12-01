@@ -71,10 +71,8 @@ versoes-antigas/README.md            índice das versões arquivadas do jogo
 versoes-antigas/1.0/               código, interface, estilos e nota da versão 1.0 (origem: commit bbb0788)
 versoes-antigas/2.0/               arquivos de aplicação e nota da versão 2.0 (origem: commit 55f89dd)
 versoes-antigas/2.1/               arquivos de aplicação e nota da versão 2.1 (origem: commit e36bc2c)
-assets/slides/slide-01.png … slide-24.png
-                               24 páginas originais renderizadas a partir do PDF
-assets/slides/ddl-*.png
-                               quatro páginas complementares do DDL
+assets/slides/slide-01.png … slide-30.png
+                               30 páginas na ordem atual da apresentação
 assets/group-jojo.mp4          vídeo curto em paisagem para o painel do grupo
 assets/banner-industrial.jpg  arte auxiliar criada para a identidade do site
 assets/menu-cover.png         captura do menu inicial para README e compartilhamento

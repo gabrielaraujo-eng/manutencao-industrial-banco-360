@@ -35,6 +35,6 @@ A apresentação passou a ter **30 slides**, mantendo o fluxo:
 
 ## Localização dos slides
 
-Os 24 slides de origem ficam em `assets/slides/slide-01.png` até `slide-24.png`. Os complementos ficam na mesma pasta: os quatro slides de DDL usam os nomes `ddl-*.png`, enquanto `dml-insert-aplicado.png` e `explain-leitura.png` completam a apresentação de 30 slides.
+Os 30 slides da apresentação ficam em `assets/slides/slide-01.png` até `slide-30.png`, já na ordem em que aparecem no site. A numeração inclui os quatro complementos de DDL, o slide de INSERT aplicado e o slide de EXPLAIN.
 
 A seção de `EXPLAIN` recebeu uma síntese orientada. Os resultados numéricos continuam tratados como esperados até serem confirmados no MySQL; `UPDATE` e `DELETE` permanecem no slide original.
