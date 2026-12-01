@@ -276,3 +276,31 @@ body.quiz-mode .progress-track{display:none!important}
   .factory-evidence-chip{font-size:8px}
   .factory-dialogue{max-height:70%}
 }
+
+
+/* Código e Relatório: novos painéis seguem o mesmo sistema visual do menu. */
+body.code-mode .topbar,body.code-mode .deck,body.code-mode .deck-controls,body.code-mode .slide-counter,body.code-mode .progress-track,
+body.report-mode .topbar,body.report-mode .deck,body.report-mode .deck-controls,body.report-mode .slide-counter,body.report-mode .progress-track{display:none!important}
+.code-panel,.report-panel{align-items:flex-start;padding:76px clamp(16px,4vw,64px) 54px;overflow-y:auto}
+.code-panel-inner,.report-panel-inner{width:min(100%,1280px);margin:0 auto}
+.panel-heading-row{display:flex;align-items:end;justify-content:space-between;gap:24px;border-bottom:1px solid #3b464e;padding-bottom:20px}
+.code-panel h2,.report-panel h2{margin:0;font:700 clamp(30px,4vw,48px)/1.05 var(--display);letter-spacing:-.055em}
+.code-intro,.report-intro{margin:12px 0 0;color:#aeb5bb;font-size:14px;line-height:1.6}
+.code-source{color:#9ba8ad;font:10px var(--mono);white-space:nowrap}
+.code-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.sql-card{min-width:0;border:1px solid #3b4b53;background:#152229}
+.sql-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #34454d}
+.sql-card-heading>div{display:flex;align-items:center;gap:11px}
+.sql-index,.report-number{color:#aeb8bd;font:10px var(--mono);letter-spacing:1px}
+.sql-card h3{margin:0;color:#edf0ef;font:600 17px var(--display)}
+.sql-description{margin:0;padding:12px 16px 0;color:#9eabb0;font-size:12px;line-height:1.55}
+.copy-code-button{border:1px solid #68767d;border-radius:3px;padding:7px 10px;background:transparent;color:#e0e3e4;font:10px var(--sans);cursor:pointer}
+.copy-code-button:hover,.copy-code-button:focus-visible{border-color:#fff;outline:2px solid #fff;outline-offset:2px}
+.sql-code{max-height:300px;margin:12px 0 0;padding:15px 16px;overflow:auto;background:#0e181e;color:#d7dddd;font:11px/1.7 var(--mono);tab-size:2}
+.sql-keyword{color:#e5e7e8;font-weight:600}.sql-type{color:#b4c0c4}.sql-comment{color:#819196}.code-note{margin:18px 0 0;color:#8f9da1;font:10px/1.6 var(--mono)}.code-note code{color:#c3ccd0}
+.report-panel-inner>h2{margin-top:0}.report-intro{margin-bottom:23px}.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.report-card{padding:19px;border:1px solid #3b4b53;background:#152229}.report-card-highlight{border-color:#7b7660;background:#1b292b}.report-card-heading{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid #3a4a50}.report-card h3{margin:0;color:#f0f1f2;font:700 22px var(--display);text-transform:uppercase}.report-answer{padding-top:15px}.report-answer+.report-answer{margin-top:15px;padding-top:15px;border-top:1px solid #304149}.report-answer h4{margin:0 0 7px;color:#dfe4e3;font:600 12px/1.45 var(--sans)}.report-answer p{margin:0;color:#b8c4c3;font-size:13px;line-height:1.65}.pending-answer{color:#a39f8c!important;font-style:italic}
+.site-signature{position:fixed;z-index:65;left:50%;bottom:calc(var(--footer) + 10px);transform:translateX(-50%);margin:0;color:#87949a;font:9px var(--mono);letter-spacing:1.1px;white-space:nowrap;pointer-events:none}.welcome-mode .site-signature,.video-mode .site-signature,.others-mode .site-signature,.quiz-mode .site-signature,.factory-mode .site-signature,.code-mode .site-signature,.report-mode .site-signature{bottom:11px}
+.welcome-screen,.video-panel{padding-bottom:70px}.factory-panel{padding-bottom:75px}
+.code-mode .code-panel,.report-mode .report-panel{display:flex}
+@media(max-width:760px){.panel-heading-row{display:block}.code-source{display:block;margin-top:12px}.code-sections,.report-grid{grid-template-columns:1fr}.code-panel,.report-panel{padding:68px 16px 58px}.sql-card-heading{padding:12px}.sql-card h3{font-size:15px}.sql-code{font-size:10px;max-height:270px;padding:12px}.report-card{padding:15px}.report-answer p{font-size:12px}.site-signature{font-size:8px}.welcome-screen,.video-panel{padding-bottom:62px}}

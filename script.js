@@ -6,13 +6,15 @@
   const othersPanel = document.getElementById('othersPanel');
   const quizPanel = document.getElementById('quizPanel');
   const factoryPanel = document.getElementById('factoryPanel');
+  const codePanel = document.getElementById('codePanel');
+  const reportPanel = document.getElementById('reportPanel');
   const groupVideo = document.getElementById('groupVideo');
   const videoPlaceholder = document.getElementById('videoPlaceholder');
   const grid = document.getElementById('overviewGrid');
   const currentLabel = document.getElementById('currentSlide');
   const progress = document.getElementById('progressBar');
-  const panels = [videoPanel, othersPanel, quizPanel, factoryPanel];
-  const entryModes = ['welcome-mode', 'video-mode', 'others-mode', 'quiz-mode', 'factory-mode'];
+  const panels = [videoPanel, othersPanel, quizPanel, factoryPanel, codePanel, reportPanel];
+  const entryModes = ['welcome-mode', 'video-mode', 'others-mode', 'quiz-mode', 'factory-mode', 'code-mode', 'report-mode'];
   const quizQuestions = [
     {
       question: 'Como interpretar a relação entre ORDEM e MANUTENÇÃO no modelo?',
@@ -160,6 +162,36 @@
     if (groupVideo) groupVideo.play().catch(() => {});
   }
 
+
+  function openCode() {
+    setPanel(codePanel, 'code', 'Código SQL · Grupo Vingadores | SENAI');
+    document.getElementById('codeBackButton').focus();
+  }
+
+  function openReport() {
+    setPanel(reportPanel, 'report', 'Relatório de Satisfação · Grupo Vingadores | SENAI');
+    document.getElementById('reportBackButton').focus();
+  }
+
+  function setupCopyButtons() {
+    document.querySelectorAll('.copy-code-button').forEach(button => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        if (!target) return;
+        const text = target.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = button.textContent;
+          button.textContent = 'Copiado';
+          setTimeout(() => { button.textContent = original; }, 1400);
+        } catch {
+          button.textContent = 'Selecione o código';
+          setTimeout(() => { button.textContent = 'Copiar'; }, 1400);
+        }
+      });
+    });
+  }
+
   function isEntryMode() {
     return entryModes.some(mode => document.body.classList.contains(mode));
   }
@@ -300,6 +332,8 @@
     setPanel(quizPanel, 'quiz', 'Quiz de revisão · Grupo Vingadores | SENAI');
     resetQuiz();
   });
+  document.getElementById('codeOption').addEventListener('click', openCode);
+  document.getElementById('reportOption').addEventListener('click', openReport);
   document.getElementById('factoryOption').addEventListener('click', () => {
     setPanel(factoryPanel, 'factory', 'Turno em Alerta · Grupo Vingadores | SENAI');
     document.getElementById('factoryStart').focus();
@@ -307,6 +341,9 @@
   document.getElementById('videoBackButton').addEventListener('click', () => openOthers('videoOption'));
   document.getElementById('quizBackButton').addEventListener('click', () => openOthers('quizOption'));
   document.getElementById('factoryBackButton').addEventListener('click', () => { window.FactoryGame?.stop(); openOthers('factoryOption'); });
+  document.getElementById('codeBackButton').addEventListener('click', () => openOthers('codeOption'));
+  document.getElementById('reportBackButton').addEventListener('click', () => openOthers('reportOption'));
+  setupCopyButtons();
   document.getElementById('quizNextButton').addEventListener('click', advanceQuiz);
   document.getElementById('quizRestartButton').addEventListener('click', resetQuiz);
 
@@ -349,6 +386,14 @@
     }
     if (document.body.classList.contains('quiz-mode')) {
       if (event.key === 'Escape') openOthers('quizOption');
+      return;
+    }
+    if (document.body.classList.contains('code-mode')) {
+      if (event.key === 'Escape') openOthers('codeOption');
+      return;
+    }
+    if (document.body.classList.contains('report-mode')) {
+      if (event.key === 'Escape') openOthers('reportOption');
       return;
     }
     if (document.body.classList.contains('factory-mode')) {

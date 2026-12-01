@@ -80,6 +80,16 @@
           <span class="other-option-copy"><strong>Turno em Alerta</strong><small>Explore a fábrica e investigue os registros</small></span>
           <span class="other-option-arrow" aria-hidden="true">→</span>
         </button>
+        <button class="other-option" id="codeOption" type="button">
+          <span class="other-option-icon code-option-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span class="other-option-copy"><strong>Código</strong><small>Consulte o código SQL desenvolvido para o projeto</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="other-option" id="reportOption" type="button">
+          <span class="other-option-icon report-option-icon" aria-hidden="true">✓</span>
+          <span class="other-option-copy"><strong>Relatório de Satisfação</strong><small>Confira as avaliações e reflexões do grupo</small></span>
+          <span class="other-option-arrow" aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   </section>
@@ -129,6 +139,121 @@
       </div>
     </div>
   </section>
+  <section class="video-panel code-panel" id="codePanel" aria-labelledby="codeTitle" hidden>
+    <button class="video-back" id="codeBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="code-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>CÓDIGO DO PROJETO</p>
+      <div class="panel-heading-row">
+        <div><h2 id="codeTitle">SQL da manutenção industrial</h2><p class="code-intro">Trechos reais do script utilizado no projeto de Banco de Dados, organizados por etapa.</p></div>
+        <span class="code-source">manutencao_completos.sql</span>
+      </div>
+      <div class="code-sections">
+        <article class="sql-card">
+          <div class="sql-card-heading"><div><span class="sql-index">01</span><h3>Banco e tabelas</h3></div><button class="copy-code-button" type="button" data-copy-target="sqlDdl">Copiar</button></div>
+          <p class="sql-description">Criação do banco, tabelas principais, chaves e restrições.</p>
+          <pre class="sql-code" id="sqlDdl"><code><span class="sql-comment">-- Trecho literal do DDL</span>
+<span class="sql-keyword">CREATE TABLE</span> ordem (
+    id_ordem <span class="sql-type">INT AUTO_INCREMENT</span>,
+    descricao_problema <span class="sql-type">VARCHAR(500)</span> <span class="sql-keyword">NOT NULL</span>,
+    status_ordem <span class="sql-type">VARCHAR(30)</span> <span class="sql-keyword">NOT NULL</span>,
+    data_abertura <span class="sql-type">DATE</span> <span class="sql-keyword">NOT NULL</span>,
+    data_fechamento <span class="sql-type">DATE</span>,
+    prioridade <span class="sql-type">VARCHAR(20)</span> <span class="sql-keyword">NOT NULL</span>,
+
+    <span class="sql-keyword">CONSTRAINT</span> pk_ordem <span class="sql-keyword">PRIMARY KEY</span> (id_ordem),
+    <span class="sql-keyword">CONSTRAINT</span> chk_status_ordem <span class="sql-keyword">CHECK</span> (status_ordem <span class="sql-keyword">IN</span> ('ABERTA', 'EM ANDAMENTO', 'CONCLUIDA', 'CANCELADA' )),
+    <span class="sql-keyword">CONSTRAINT</span> chk_prioridade <span class="sql-keyword">CHECK</span> (prioridade <span class="sql-keyword">IN</span> ('BAIXA', 'MEDIA', 'ALTA', 'URGENTE' ))
+);
+
+<span class="sql-keyword">CREATE TABLE</span> manutencao (
+    id_manutencao <span class="sql-type">INT AUTO_INCREMENT</span>,
+    id_ordem <span class="sql-type">INT</span> <span class="sql-keyword">NOT NULL</span>,
+    id_tecnico <span class="sql-type">INT</span> <span class="sql-keyword">NOT NULL</span>,
+    tipo_manutencao <span class="sql-type">VARCHAR(50)</span> <span class="sql-keyword">NOT NULL</span>,
+    descricao <span class="sql-type">VARCHAR(500)</span> <span class="sql-keyword">NOT NULL</span>,
+    data_manutencao <span class="sql-type">DATE</span> <span class="sql-keyword">NOT NULL</span>,
+    custo <span class="sql-type">DECIMAL(10,2)</span> <span class="sql-keyword">NOT NULL</span>,
+    id_maquina <span class="sql-type">INT</span> <span class="sql-keyword">NOT NULL</span>,
+
+    <span class="sql-keyword">CONSTRAINT</span> pk_manutencao <span class="sql-keyword">PRIMARY KEY</span> (id_manutencao),
+    <span class="sql-keyword">CONSTRAINT</span> fk_manutencao_ordem <span class="sql-keyword">FOREIGN KEY</span> (id_ordem) <span class="sql-keyword">REFERENCES</span> ordem(id_ordem),
+    <span class="sql-keyword">CONSTRAINT</span> fk_manutencao_tecnico <span class="sql-keyword">FOREIGN KEY</span> (id_tecnico) <span class="sql-keyword">REFERENCES</span> tecnico(id_tecnico),
+    <span class="sql-keyword">CONSTRAINT</span> fk_manutencao_maquina <span class="sql-keyword">FOREIGN KEY</span> (id_maquina) <span class="sql-keyword">REFERENCES</span> maquina(id_maquina)
+);</code></pre>
+        </article>
+        <article class="sql-card">
+          <div class="sql-card-heading"><div><span class="sql-index">02</span><h3>INSERT e alterações</h3></div><button class="copy-code-button" type="button" data-copy-target="sqlDml">Copiar</button></div>
+          <p class="sql-description">Exemplos de cadastro, atualização e exclusão presentes no script.</p>
+          <pre class="sql-code" id="sqlDml"><code><span class="sql-comment">-- Trecho literal do INSERT em ordem</span>
+<span class="sql-keyword">INSERT INTO</span> ordem (descricao_problema, status_ordem, data_abertura, data_fechamento, prioridade) <span class="sql-keyword">VALUES</span>
+('Ruído excessivo no eixo do torno',        'CONCLUIDA',    '2026-10-01', '2026-10-03', 'ALTA'),
+('Vazamento de óleo na prensa hidráulica',  'CONCLUIDA',    '2026-10-05', '2026-10-09', 'URGENTE'),
+('Falha no sensor da cabine de pintura',    'CONCLUIDA',    '2026-10-10', '2026-10-12', 'MEDIA'),
+('Esteira de montagem travando',            'EM ANDAMENTO', '2026-11-03', NULL,         'ALTA'),
+('Revisão trimestral da fresadora',         'ABERTA',       '2026-11-10', NULL,         'BAIXA'),
+('Chamado aberto em duplicidade',           'CANCELADA',    '2026-11-12', '2026-11-12', 'BAIXA');
+
+<span class="sql-keyword">UPDATE</span> tecnico
+   <span class="sql-keyword">SET</span> telefone = '(19) 99999-0001'
+ <span class="sql-keyword">WHERE</span> id_tecnico = 1;</code></pre>
+        </article>
+        <article class="sql-card">
+          <div class="sql-card-heading"><div><span class="sql-index">03</span><h3>Consultas com JOIN</h3></div><button class="copy-code-button" type="button" data-copy-target="sqlDql">Copiar</button></div>
+          <p class="sql-description">Consultas reais para manutenções, ordens em aberto e custos por máquina.</p>
+          <pre class="sql-code" id="sqlDql"><code><span class="sql-comment">-- DQL: manutenções realizadas</span>
+<span class="sql-keyword">SELECT</span> manutencao.descricao,
+       tecnico.nome <span class="sql-keyword">AS</span> tecnico,
+       maquina.nome <span class="sql-keyword">AS</span> maquina
+  <span class="sql-keyword">FROM</span> manutencao
+  <span class="sql-keyword">JOIN</span> tecnico
+    <span class="sql-keyword">ON</span> manutencao.id_tecnico = tecnico.id_tecnico
+  <span class="sql-keyword">JOIN</span> maquina
+    <span class="sql-keyword">ON</span> manutencao.id_maquina = maquina.id_maquina;
+
+<span class="sql-keyword">SELECT</span> maquina.nome,
+       <span class="sql-keyword">SUM</span>(manutencao.custo) <span class="sql-keyword">AS</span> custo_total
+  <span class="sql-keyword">FROM</span> manutencao
+  <span class="sql-keyword">JOIN</span> maquina <span class="sql-keyword">ON</span> manutencao.id_maquina = maquina.id_maquina
+ <span class="sql-keyword">GROUP BY</span> maquina.nome;</code></pre>
+        </article>
+        <article class="sql-card">
+          <div class="sql-card-heading"><div><span class="sql-index">04</span><h3>Transação e índices</h3></div><button class="copy-code-button" type="button" data-copy-target="sqlTcl">Copiar</button></div>
+          <p class="sql-description">Controle transacional e índices utilizados nas consultas do projeto.</p>
+          <pre class="sql-code" id="sqlTcl"><code><span class="sql-keyword">START TRANSACTION</span>;
+
+<span class="sql-keyword">UPDATE</span> ordem
+   <span class="sql-keyword">SET</span> status_ordem = 'CONCLUIDA', data_fechamento = <span class="sql-keyword">CURDATE</span>()
+ <span class="sql-keyword">WHERE</span> id_ordem = 1;
+
+<span class="sql-keyword">SAVEPOINT</span> update1;
+<span class="sql-keyword">UPDATE</span> maquina <span class="sql-keyword">SET</span> status_maquina = 'ATIVA' <span class="sql-keyword">WHERE</span> id_maquina = 3;
+<span class="sql-keyword">ROLLBACK TO</span> update1;
+<span class="sql-keyword">COMMIT</span>;
+
+<span class="sql-keyword">CREATE INDEX</span> idx_ordem_status_prioridade
+    <span class="sql-keyword">ON</span> ordem (status_ordem, prioridade);
+<span class="sql-keyword">CREATE INDEX</span> idx_manutencao_data
+    <span class="sql-keyword">ON</span> manutencao (data_manutencao);</code></pre>
+        </article>
+      </div>
+      <p class="code-note">Fonte: <code>docs/somativa-03/referencias/manutencao_completos.sql</code>. Os exemplos foram selecionados do arquivo real do projeto.</p>
+    </div>
+  </section>
+  <section class="video-panel report-panel" id="reportPanel" aria-labelledby="reportTitle" hidden>
+    <button class="video-back" id="reportBackButton" type="button">← <span>Voltar para Outros</span></button>
+    <div class="report-panel-inner">
+      <p class="menu-kicker"><span aria-hidden="true"></span>REFLEXÃO DO GRUPO</p>
+      <h2 id="reportTitle">Relatório de Satisfação</h2>
+      <p class="report-intro">Respostas individuais sobre o aprendizado e o desenvolvimento do projeto.</p>
+      <div class="report-grid">
+        <article class="report-card"><div class="report-card-heading"><span class="report-number">01</span><h3>Davi</h3></div><div class="report-answer"><h4>O que você aprendeu com o desenvolvimento do projeto?</h4><p class="pending-answer">Resposta individual do Davi ainda não disponível nos materiais do repositório.</p></div><div class="report-answer"><h4>Houve melhora pessoal e no desenvolvimento do trabalho?</h4><p class="pending-answer">Resposta individual do Davi ainda não disponível nos materiais do repositório.</p></div></article>
+        <article class="report-card"><div class="report-card-heading"><span class="report-number">02</span><h3>Jacó</h3></div><div class="report-answer"><h4>O que você aprendeu com o desenvolvimento do projeto?</h4><p class="pending-answer">Resposta individual do Jacó ainda não disponível nos materiais do repositório.</p></div><div class="report-answer"><h4>Houve melhora pessoal e no desenvolvimento do trabalho?</h4><p class="pending-answer">Resposta individual do Jacó ainda não disponível nos materiais do repositório.</p></div></article>
+        <article class="report-card"><div class="report-card-heading"><span class="report-number">03</span><h3>Jhon</h3></div><div class="report-answer"><h4>O que você aprendeu com o desenvolvimento do projeto?</h4><p class="pending-answer">Resposta individual do Jhon ainda não disponível nos materiais do repositório.</p></div><div class="report-answer"><h4>Houve melhora pessoal e no desenvolvimento do trabalho?</h4><p class="pending-answer">Resposta individual do Jhon ainda não disponível nos materiais do repositório.</p></div></article>
+        <article class="report-card report-card-highlight"><div class="report-card-heading"><span class="report-number">04</span><h3>Gabriel</h3></div><div class="report-answer"><h4>O que você aprendeu com o desenvolvimento do projeto?</h4><p class="pending-answer">Resposta individual do Gabriel ainda não disponível nos materiais do repositório.</p></div><div class="report-answer"><h4>Houve melhora pessoal e no desenvolvimento do trabalho?</h4><p>Durante o desenvolvimento do projeto, também percebi que exercer o papel de líder não é uma tarefa tão simples, pois envolve responsabilidade, organização e saber lidar com diferentes pessoas. Porém, quando se tem um grupo comprometido e que colabora, esse trabalho se torna muito mais fácil, fazendo com que o projeto avance melhor e que todos possam contribuir.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <p class="site-signature" aria-label="Assinatura do desenvolvedor">Gabriel Lucio</p>
   <a class="skip-link" href="#deck">Pular para a apresentação</a>
   <header class="topbar" aria-label="Controles da apresentação">
     <a class="brand" id="restartLink" href="#inicio" aria-label="Voltar à capa da apresentação"><span class="brand-name">Banco de Dados · SENAI</span></a>
