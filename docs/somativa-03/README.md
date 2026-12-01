@@ -3,6 +3,7 @@
 Esta pasta reúne, no mesmo repositório da apresentação, os materiais usados como referência para a Somativa 03 do curso SENAI:
 
 - `referencias/manutencao_completos.sql`: script completo do banco de manutenção industrial, com DDL, DML, DQL, TCL, índices e `EXPLAIN`;
+- `../../codigo/manutencao_completos.sql`: cópia do script completo disponibilizada pela página Código do site;
 - `referencias/CENARIOS_BANCO_DE_DADOS.docx`: documento de cenários e requisitos da atividade;
 - `referencias/roteiro-professor.pdf`: roteiro de referência usado para conferir a cobertura da apresentação.
 

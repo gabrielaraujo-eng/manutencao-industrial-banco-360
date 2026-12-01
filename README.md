@@ -64,6 +64,8 @@ Se o repositório, o usuário ou o domínio forem alterados, atualize o canonica
 index.html                    menu, opções em “Outros”, vídeo, quiz, jogo, código, relatório e metadados SEO
 styles.css                    identidade visual, menu responsivo, quiz, jogo e slides
 script.js                     navegação da apresentação, vídeo, quiz e integração dos painéis
+codigo/manutencao_completos.sql
+                               script SQL completo disponível na página Código
 factory-game.js               lógica independente do jogo em Canvas, diálogos e desafios
 versoes-antigas/README.md            índice das versões arquivadas do jogo
 versoes-antigas/1.0/               código, interface, estilos e nota da versão 1.0 (origem: commit bbb0788)
