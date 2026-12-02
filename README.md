@@ -90,7 +90,7 @@ A interface do site e seus controles ficam fora da área dos slides. Os 30 slide
 
 [▶ Assistir ao vídeo do Grupo Vingadores](https://gabrielaraujo-eng.github.io/manutencao-industrial-banco-360/assets/group-jojo.mp4)
 
-## Créditos
+## Créditos do Site 
 
 - Gabriel Lúcio de Araujo
 
@@ -99,3 +99,4 @@ A interface do site e seus controles ficam fora da área dos slides. Os 30 slide
 - Davi
 - Jacó
 - Jhon
+- Gabriel
