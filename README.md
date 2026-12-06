@@ -10,6 +10,7 @@
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/manutencao-industrial-banco-360)
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/manutencao-industrial-banco-360)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/manutencao-industrial-banco-360)
+![Link Checker](https://github.com/gabrielaraujo-eng/manutencao-industrial-banco-360/actions/workflows/link-checker.yml/badge.svg)
 
 ## Sobre o projeto
 
