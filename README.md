@@ -6,6 +6,7 @@
 
 # Manutenção Industrial · Banco de Dados · SENAI
 
+![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/manutencao-industrial-banco-360)
 ## Sobre o projeto
 
 Desenvolvida pelo Grupo Vingadores do SENAI, esta apresentação mostra como conceitos de bancos de dados podem ser aplicados à manutenção industrial. O conteúdo percorre fundamentos, modelagem relacional, dicionário de dados e exemplos SQL, reunidos em **30 slides no total**: 24 slides originais, 4 slides complementares de DDL, 1 exemplo aplicado de INSERT e 1 síntese de EXPLAIN.
