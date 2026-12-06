@@ -6,6 +6,9 @@
 
 # Manutenção Industrial · Banco de Dados · SENAI
 
+![Top Language](https://img.shields.io/github/languages/top/gabrielaraujo-eng/manutencao-industrial-banco-360)
+![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/manutencao-industrial-banco-360)
+![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/manutencao-industrial-banco-360)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/manutencao-industrial-banco-360)
 ## Sobre o projeto
 
